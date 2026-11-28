@@ -9,7 +9,8 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (DeclareLaunchArgument, GroupAction,
+                            IncludeLaunchDescription, TimerAction)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -24,10 +25,12 @@ def generate_launch_description():
     headless = LaunchConfiguration('headless')
     use_rviz = LaunchConfiguration('use_rviz')
 
-    sim = IncludeLaunchDescription(
+    # Scoped group so use_rviz:=false only applies to the sim include (RViz with
+    # the Nav2 view is started below); include arguments otherwise leak out.
+    sim = GroupAction([IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(launch_dir, 'sim_gz.launch.py')),
-        launch_arguments={'headless': headless}.items(),
-    )
+        launch_arguments={'headless': headless, 'use_rviz': 'false'}.items(),
+    )])
 
     localization = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(launch_dir, 'dual_ekf_navsat.launch.py')),
@@ -46,7 +49,7 @@ def generate_launch_description():
     rviz = Node(
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', os.path.join(nav2_bringup, 'rviz', 'nav2_default_view.rviz')],
+        arguments=['-d', os.path.join(pkg_share, 'rviz2', 'gz_sim_nav2.rviz')],
         parameters=[{'use_sim_time': True}],
         output='screen',
         condition=IfCondition(use_rviz),
@@ -58,7 +61,8 @@ def generate_launch_description():
         DeclareLaunchArgument('use_rviz', default_value='true',
                               description='Start RViz with the Nav2 view'),
         sim,
-        localization,
-        navigation,
+        # Give Gazebo a few seconds to come up before the EKF and Nav2 start;
+        # bringing everything up at once can stall Nav2's lifecycle startup.
+        TimerAction(period=8.0, actions=[localization, navigation]),
         rviz,
     ])

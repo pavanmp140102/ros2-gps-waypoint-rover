@@ -9,7 +9,35 @@ The rover fuses RTK GPS, IMU and wheel odometry with a dual EKF
 
 > Internship project (Feb – May 2024).
 
-TF tree: [docs/tf_tree.pdf](docs/tf_tree.pdf)
+<p align="center">
+  <img src="docs/images/gazebo_drive.gif" width="640" alt="Rover driving past obstacles in Gazebo Harmonic">
+</p>
+
+## Showcase
+
+Captured from the Gazebo Harmonic simulation (ROS 2 Jazzy) while the rover follows
+the four GPS waypoints in `config/demo_waypoints.yaml`.
+
+| Rover model in Gazebo | Nav2 in RViz |
+|---|---|
+| <img src="docs/images/rover_gazebo.png" alt="Rover model in Gazebo"> | <img src="docs/images/rviz_nav2.png" alt="RViz showing Nav2 path, costmaps and lidar"> |
+| SolidWorks-exported URDF: chassis, 4 wheels, lidar, RTK GPS antenna | Global plan (red), inflated obstacles in the costmap, explored area, Nav2 status panel |
+
+**Navigation run in RViz** (10x speed). The view follows the rover; Nav2 replans around the barrels as the lidar picks them up:
+
+<p align="center"><img src="docs/images/rviz_nav2.gif" width="720" alt="RViz recording of a GPS waypoint run"></p>
+
+**GPS track vs. waypoints.** The rover passes within 0.1–0.4 m of every waypoint and detours around both barrels:
+
+<p align="center"><img src="docs/images/gps_track.png" width="640" alt="Plot of GPS track against waypoints"></p>
+
+<details>
+<summary><b>TF tree</b> (map → odom → base_footprint → base_link → sensors/wheels)</summary>
+
+<img src="docs/images/tf_tree.png" alt="TF tree">
+
+Source: [docs/tf_tree.pdf](docs/tf_tree.pdf)
+</details>
 
 ## Features
 
@@ -104,6 +132,7 @@ How the bridge works:
 | `description/rover_gz.urdf.xacro` | Robot model + `gz_sim.xacro` (Harmonic plugins and sensors) |
 | `config/gz_bridge.yaml` | Topic bridge table |
 | `config/nav2_no_map_params_jazzy.yaml` | Nav2 params for Jazzy (no map, GPS goals) |
+| `rviz2/gz_sim_nav2.rviz` | RViz view used by the Jazzy launch (follows the rover, Nav2 panel) |
 | `worlds/gps_flat.sdf` | Flat world with the same lat/lon origin as Sonoma Raceway, so `demo_waypoints.yaml` works as-is |
 | `launch/sim_gz.launch.py` | Simulator + bridge + `robot_state_publisher` only |
 
