@@ -26,8 +26,15 @@ TF tree: [docs/tf_tree.pdf](docs/tf_tree.pdf)
 
 ## Requirements
 
-- Ubuntu 22.04 + **ROS 2 Humble**
-- Gazebo Classic 11 (`gazebo_ros`). This is why the package targets Humble: Jazzy dropped Gazebo Classic.
+| | Real robot / original sim | Gazebo Harmonic sim |
+|---|---|---|
+| OS + ROS | Ubuntu 22.04 + **ROS 2 Humble** | Ubuntu 24.04 + **ROS 2 Jazzy** |
+| Simulator | Gazebo Classic 11 (`gazebo_ros`) | Gazebo Harmonic (`ros_gz_sim`, `ros_gz_bridge`) |
+| Launch | `gps_waypoint_follower.launch.py` | `gz_gps_waypoint_follower.launch.py` |
+
+The package was written for Humble. Jazzy has no Gazebo Classic, so a
+separate Gazebo Harmonic simulation is bridged in with `ros_gz_bridge` (see below).
+The Humble files are unchanged.
 
 ## Build
 
@@ -66,7 +73,46 @@ ros2 run gps_waypoint_rover interactive_waypoint_follower.py
 ros2 run gps_waypoint_rover gps_waypoint_logger.py [output.yaml]
 ```
 
-Other launch files:
+### Simulation on ROS 2 Jazzy (Gazebo Harmonic)
+
+```bash
+# full stack: Gazebo + ros_gz_bridge + dual EKF + Nav2 + RViz
+ros2 launch gps_waypoint_rover gz_gps_waypoint_follower.launch.py
+# headless:=true  to run without the Gazebo GUI
+
+# then follow the demo GPS waypoints
+ros2 run gps_waypoint_rover logged_waypoint_follower.py
+
+# or just drive it around
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
+
+How the bridge works:
+
+```
+ Gazebo Harmonic (gps_flat.sdf)            ros_gz_bridge            ROS 2 Jazzy
+ DiffDrive (4 wheels, skid-steer) <-- /cmd_vel ----------------- Nav2 / teleop
+                                  --> /odom, /joint_states ----> EKF, robot_state_publisher
+ IMU sensor                       --> /imu --------------------> dual EKF
+ NavSat sensor (RTK-like noise)   --> /gps/fix ----------------> navsat_transform
+ gpu_lidar                        --> /scan -------------------> Nav2 costmaps
+ clock                            --> /clock
+```
+
+| File | Purpose |
+|---|---|
+| `description/rover_gz.urdf.xacro` | Robot model + `gz_sim.xacro` (Harmonic plugins and sensors) |
+| `config/gz_bridge.yaml` | Topic bridge table |
+| `config/nav2_no_map_params_jazzy.yaml` | Nav2 params for Jazzy (no map, GPS goals) |
+| `worlds/gps_flat.sdf` | Flat world with the same lat/lon origin as Sonoma Raceway, so `demo_waypoints.yaml` works as-is |
+| `launch/sim_gz.launch.py` | Simulator + bridge + `robot_state_publisher` only |
+
+Tested headless on Jazzy: the rover completes all 4 waypoints in `demo_waypoints.yaml` (about 60 m) in under 4 minutes.
+
+> Note for the real robot: the lidar sees the chassis corner posts at about 0.4 m.
+> The sim ignores returns under 0.5 m; on hardware, add a range/box laser filter.
+
+Other launch files (Humble):
 
 | Launch file | Purpose |
 |---|---|
