@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- Robot description for the Gazebo Harmonic simulation (ROS 2 Jazzy). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="gps_waypoint_rover">
+    <xacro:include filename="URDF.xacro" />
+    <xacro:include filename="gz_sim.xacro" />
+</robot>
