@@ -1,0 +1,17 @@
+digraph G {
+"odom" -> "base_footprint"[label=" Broadcaster: default_authority\nAverage rate: 64.762\nBuffer length: 1.05\nMost recent transform: 3.21\nOldest transform: 2.16\n"];
+"map" -> "odom"[label=" Broadcaster: default_authority\nAverage rate: 31.373\nBuffer length: 1.02\nMost recent transform: 3.2\nOldest transform: 2.18\n"];
+"map" -> "utm"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_footprint" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "gps_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "imu_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "base_scan"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "back_left_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.822\nBuffer length: 1.01\nMost recent transform: 3.2\nOldest transform: 2.19\n"];
+"base_link" -> "back_right_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.822\nBuffer length: 1.01\nMost recent transform: 3.2\nOldest transform: 2.19\n"];
+"base_link" -> "front_left_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.822\nBuffer length: 1.01\nMost recent transform: 3.2\nOldest transform: 2.19\n"];
+"base_link" -> "front_right_wheel"[label=" Broadcaster: default_authority\nAverage rate: 17.822\nBuffer length: 1.01\nMost recent transform: 3.2\nOldest transform: 2.19\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1711178045.5357647"[ shape=plaintext ] ;
+}->"map";
+}

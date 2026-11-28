@@ -1,0 +1,7 @@
+# Source dependencies not available as binaries.
+# Usage (from your workspace root):  vcs import src < src/ros2-gps-waypoint-rover/dependencies.repos
+repositories:
+  micro_ros_agent:
+    type: git
+    url: https://github.com/micro-ROS/micro-ROS-Agent.git
+    version: humble

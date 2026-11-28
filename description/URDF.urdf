@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="gps_waypoint_rover" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+  <link name="base_footprint"/>
+  
+  <link name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0110814300591425 -1.07283050729823E-05 0.17657272751503"
+        rpy="0 0 0" />
+      <mass
+        value="1.0" />
+      <inertia
+        ixx="0.314898837628642"
+        ixy="-1.83915405182082E-05"
+        ixz="9.71911553669445E-05"
+        iyy="0.27110302696631"
+        iyz="-2.51545485645537E-07"
+        izz="0.545868688934175" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="front_left_wheel">
+    <inertial>
+      <origin
+        xyz="3.83026943495679E-15 -1.13145603997111E-13 -0.0289999999999808"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0.00818088481028512"
+        ixy="1.17455235352596E-18"
+        ixz="5.62382982653917E-20"
+        iyy="0.00818088481028512"
+        iyz="2.65575231975444E-17"
+        izz="0.0158038579869233" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/front_left_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/front_left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <origin
+      xyz="0.18566 0.37 0.0505"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="front_left_wheel" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  
+  <link name="front_right_wheel">
+    <inertial>
+      <origin
+        xyz="0 -5.55111512312578E-17 -0.029"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0.00818088481028511"
+        ixy="1.55583818346496E-18"
+        ixz="-1.57805560009028E-20"
+        iyy="0.00818088481028511"
+        iyz="2.76541224531879E-17"
+        izz="0.0158038579869233" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/front_right_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/front_right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin
+      xyz="0.18566 -0.37 0.0505"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="front_right_wheel" />
+    <axis
+      xyz="0 0 -1" />
+    
+  </joint>
+  <link
+    name="back_right_wheel">
+    <inertial>
+      <origin
+        xyz="2.77555756156289E-17 -1.2490009027033E-16 -0.029"
+        rpy="0 0 0" />
+      <mass
+        value="1.76533942503771" />
+      <inertia
+        ixx="0.00818088481028511"
+        ixy="-8.31221665572215E-19"
+        ixz="-1.63529138250933E-19"
+        iyy="0.00818088481028511"
+        iyz="5.33492516736472E-17"
+        izz="0.0158038579869233" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/back_right_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/back_right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="back_right_wheel_joint" type="continuous">
+    <origin
+      xyz="-0.18566 -0.37 0.0505"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="back_right_wheel" />
+    <axis
+      xyz="0 0 -1" />
+    
+  </joint>
+  <link
+    name="back_left_wheel">
+    <inertial>
+      <origin
+        xyz="-2.77555756156289E-17 -1.11022302462516E-16 -0.0289999999999999"
+        rpy="0 0 0" />
+      <mass
+        value="1.76533942503771" />
+      <inertia
+        ixx="0.00818088481028512"
+        ixy="8.31221665572211E-19"
+        ixz="1.55058808778393E-19"
+        iyy="0.00818088481028512"
+        iyz="2.65575231975444E-17"
+        izz="0.0158038579869233" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/back_left_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/back_left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="back_left_wheel_joint" type="continuous">
+    <origin
+      xyz="-0.18566 0.37 0.0505"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="back_left_wheel" />
+    <axis
+      xyz="0 0 1" />
+      
+  </joint>
+
+  <link name="base_scan">
+    <inertial>
+      <origin
+        xyz="0 0 -0.023086642599278"
+        rpy="0 0 0" />
+      <mass
+        value="0.221906397086315" />
+      <inertia
+        ixx="0.000242495228227766"
+        ixy="4.65303363426644E-21"
+        ixz="-3.20040229450624E-20"
+        iyy="0.000242495228227766"
+        iyz="6.92322839032914E-22"
+        izz="0.000357143125094018" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/laser_frame.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/laser_frame.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.338"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_scan" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+  <link name="gps_link">
+    <inertial>
+      <origin
+        xyz="-6.93889390390723E-18 -0.0177792493500667 1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.125333177215754" />
+      <inertia
+        ixx="3.66776232929053E-05"
+        ixy="-8.99775104438633E-22"
+        ixz="8.49774290725455E-21"
+        iyy="7.45130452436299E-05"
+        iyz="-2.84702837671062E-21"
+        izz="6.19722649600281E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/rtk.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.109803921568627 0.109803921568627 0.109803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gps_waypoint_rover/meshes/rtk.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.338" rpy="0 0 0"/>
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+  <link name="imu_link"/>
+
+  <joint name="gps_joint"
+    type="fixed">
+    <origin
+      xyz="0 0.335 0.193"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="gps_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+<!-- <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="back_left_wheel_joint">
+        <command_interface name="velocity">
+            <param name="min">-10</param>
+            <param name="max">10</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="front_left_wheel_joint">
+        <command_interface name="velocity">
+            <param name="min">-10</param>
+            <param name="max">10</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="back_right_wheel_joint">
+        <command_interface name="velocity">
+            <param name="min">-10</param>
+            <param name="max">10</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_wheel_joint">
+        <command_interface name="velocity">
+            <param name="min">-10</param>
+            <param name="max">10</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+  </ros2_control>
+  <gazebo>
+      <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+          <robot_param_node>robot_state_publisher</robot_param_node>
+          <robot_param>robot_description</robot_param>
+          <parameters>$(find gps_waypoint_rover)/config/my_controllers.yaml</parameters>
+      </plugin>
+  </gazebo> -->
+
+</robot>
