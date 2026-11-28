@@ -10,24 +10,24 @@ The rover fuses RTK GPS, IMU and wheel odometry with a dual EKF
 > Internship project (Feb – May 2024).
 
 <p align="center">
-  <img src="docs/images/gazebo_drive.gif" width="640" alt="Rover driving past obstacles in Gazebo Harmonic">
+  <img src="docs/images/gazebo_drive.gif" width="640" alt="Rover driving down Sonoma Raceway past obstacles in Gazebo Harmonic">
 </p>
 
 ## Showcase
 
-Captured from the Gazebo Harmonic simulation (ROS 2 Jazzy) while the rover follows
-the four GPS waypoints in `config/demo_waypoints.yaml`.
+Captured from the Gazebo Harmonic simulation (ROS 2 Jazzy) on the Sonoma Raceway world
+while the rover follows the four GPS waypoints in `config/demo_waypoints.yaml`.
 
 | Rover model in Gazebo | Nav2 in RViz |
 |---|---|
 | <img src="docs/images/rover_gazebo.png" alt="Rover model in Gazebo"> | <img src="docs/images/rviz_nav2.png" alt="RViz showing Nav2 path, costmaps and lidar"> |
-| SolidWorks-exported URDF: chassis, 4 wheels, lidar, RTK GPS antenna | Global plan (red), inflated obstacles in the costmap, explored area, Nav2 status panel |
+| SolidWorks-exported URDF: chassis, 4 wheels, lidar, RTK GPS antenna | Global plan (red), lidar hits on the track walls, inflated barrel in the costmap, Nav2 status panel |
 
-**Navigation run in RViz** (10x speed). The view follows the rover; Nav2 replans around the barrels as the lidar picks them up:
+**Navigation run in RViz** (10x speed). The view follows the rover; Nav2 replans around the barrels as the lidar picks them up, and keeps clear of the track walls:
 
 <p align="center"><img src="docs/images/rviz_nav2.gif" width="720" alt="RViz recording of a GPS waypoint run"></p>
 
-**GPS track vs. waypoints.** The rover passes within 0.1–0.4 m of every waypoint and detours around both barrels:
+**GPS track vs. waypoints.** The rover passes within 0.15–0.45 m of every waypoint and detours around both barrels:
 
 <p align="center"><img src="docs/images/gps_track.png" width="640" alt="Plot of GPS track against waypoints"></p>
 
@@ -107,6 +107,7 @@ ros2 run gps_waypoint_rover gps_waypoint_logger.py [output.yaml]
 # full stack: Gazebo + ros_gz_bridge + dual EKF + Nav2 + RViz
 ros2 launch gps_waypoint_rover gz_gps_waypoint_follower.launch.py
 # headless:=true  to run without the Gazebo GUI
+# world:=$(ros2 pkg prefix gps_waypoint_rover)/share/gps_waypoint_rover/worlds/gps_flat.sdf  for the offline flat world
 
 # then follow the demo GPS waypoints
 ros2 run gps_waypoint_rover logged_waypoint_follower.py
@@ -118,7 +119,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 How the bridge works:
 
 ```
- Gazebo Harmonic (gps_flat.sdf)            ros_gz_bridge            ROS 2 Jazzy
+ Gazebo Harmonic (sonoma_raceway.sdf)      ros_gz_bridge            ROS 2 Jazzy
  DiffDrive (4 wheels, skid-steer) <-- /cmd_vel ----------------- Nav2 / teleop
                                   --> /odom, /joint_states ----> EKF, robot_state_publisher
  IMU sensor                       --> /imu --------------------> dual EKF
@@ -133,10 +134,16 @@ How the bridge works:
 | `config/gz_bridge.yaml` | Topic bridge table |
 | `config/nav2_no_map_params_jazzy.yaml` | Nav2 params for Jazzy (no map, GPS goals) |
 | `rviz2/gz_sim_nav2.rviz` | RViz view used by the Jazzy launch (follows the rover, Nav2 panel) |
-| `worlds/gps_flat.sdf` | Flat world with the same lat/lon origin as Sonoma Raceway, so `demo_waypoints.yaml` works as-is |
+| `worlds/sonoma_raceway.sdf` | Default world: Sonoma Raceway from Gazebo Fuel (downloaded on first launch, needs internet once), same lat/lon origin as the Classic world |
+| `worlds/gps_flat.sdf` | Flat offline world with the same lat/lon origin, so `demo_waypoints.yaml` works in both |
 | `launch/sim_gz.launch.py` | Simulator + bridge + `robot_state_publisher` only |
 
-Tested headless on Jazzy: the rover completes all 4 waypoints in `demo_waypoints.yaml` (about 60 m) in under 4 minutes.
+Tested headless on Jazzy: the rover completes all 4 waypoints in `demo_waypoints.yaml` (about 60 m) in about 6 minutes on
+Sonoma Raceway (under 4 minutes on `gps_flat.sdf`).
+
+> The raceway mesh is used for visuals and the lidar only. As a collision mesh it slows the
+> physics to about 1% real time, so collision is a plane fitted to the track around the demo
+> route (within 2.4 cm). Driving far off that area, the rover won't follow the hills.
 
 > Note for the real robot: the lidar sees the chassis corner posts at about 0.4 m.
 > The sim ignores returns under 0.5 m; on hardware, add a range/box laser filter.
@@ -171,6 +178,7 @@ docs/          TF tree
 - Started from the Articulated Robotics [`my_bot`](https://github.com/joshnewans/my_bot) template.
 - Waypoint follower, logger and dual-EKF setup adapted from the Nav2
   [GPS waypoint follower demo](https://github.com/ros-navigation/navigation2_tutorials/tree/master/nav2_gps_waypoint_follower_demo).
+- Sonoma Raceway model by Open Robotics ([Gazebo Fuel](https://app.gazebosim.org/OpenRobotics/fuel/models/Sonoma%20Raceway)).
 - Robot model and early package work together with teammate [bisalisunil](https://github.com/bisalisunil).
 
 ## License

@@ -22,6 +22,7 @@ def generate_launch_description():
     nav2_bringup = get_package_share_directory('nav2_bringup')
     launch_dir = os.path.join(pkg_share, 'launch')
 
+    world = LaunchConfiguration('world')
     headless = LaunchConfiguration('headless')
     use_rviz = LaunchConfiguration('use_rviz')
 
@@ -29,7 +30,8 @@ def generate_launch_description():
     # the Nav2 view is started below); include arguments otherwise leak out.
     sim = GroupAction([IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(launch_dir, 'sim_gz.launch.py')),
-        launch_arguments={'headless': headless, 'use_rviz': 'false'}.items(),
+        launch_arguments={'world': world, 'headless': headless,
+                          'use_rviz': 'false'}.items(),
     )])
 
     localization = IncludeLaunchDescription(
@@ -56,6 +58,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument('world',
+                              default_value=os.path.join(pkg_share, 'worlds', 'sonoma_raceway.sdf'),
+                              description='Gazebo world (gps_flat.sdf works offline)'),
         DeclareLaunchArgument('headless', default_value='false',
                               description='Run Gazebo without its GUI'),
         DeclareLaunchArgument('use_rviz', default_value='true',

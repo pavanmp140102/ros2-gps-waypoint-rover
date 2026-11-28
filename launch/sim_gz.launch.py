@@ -80,8 +80,8 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument(
-            'world', default_value=os.path.join(pkg_share, 'worlds', 'gps_flat.sdf'),
-            description='Gazebo Harmonic world file'),
+            'world', default_value=os.path.join(pkg_share, 'worlds', 'sonoma_raceway.sdf'),
+            description='Gazebo Harmonic world file (gps_flat.sdf works offline)'),
         DeclareLaunchArgument(
             'headless', default_value='false',
             description='Run gz-sim server only (no GUI)'),

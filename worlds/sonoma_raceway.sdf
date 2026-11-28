@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!--
+  Gazebo Harmonic version of worlds/sonoma_raceway.world.
+  Uses the Sonoma Raceway model from Gazebo Fuel (downloaded and cached on
+  first launch, needs internet once). The spherical coordinates and model
+  x/y match the Gazebo Classic world, so config/demo_waypoints.yaml lands on
+  the track exactly as it did on Humble.
+
+  The raceway mesh is visual only: as a DART collision mesh it drops the sim
+  to ~1% real time and objects fall through it. Around the demo route the
+  track is a smooth ~1 deg slope, so collision is a plane fitted to the track
+  surface (max error 2.4 cm over x -60..15 m, y -15..50 m). The mesh is
+  lowered 0.387 m so that plane passes through the origin.
+-->
+<sdf version="1.9">
+  <world name="sonoma_raceway">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <!-- ENU world frame: +x East, +y North (Classic needed heading 180 as a workaround) -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>38.161479</latitude_deg>
+      <longitude_deg>-122.454630</longitude_deg>
+      <elevation>488.0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.62 0.76 0.92 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 50 0 0 0</pose>
+      <diffuse>0.95 0.95 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <model name="sonoma_raceway">
+      <static>true</static>
+      <pose>-287.5 143.5 -7.387 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sonoma Raceway/3/files/meshes/Raceway.obj</uri>
+              <scale>0.0254 0.0254 0.0254</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Track surface around the route: z = -0.01528 x + 0.01272 y -->
+    <model name="track_surface">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0.01528 -0.01272 0.9998</normal><size>200 200</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Obstacles beside the demo waypoint route, for the lidar / costmaps -->
+    <model name="barrel_1">
+      <static>true</static>
+      <pose>-12 6 0.76 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.4</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.4</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.4 0.1 1</ambient><diffuse>0.9 0.4 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="barrel_2">
+      <static>true</static>
+      <pose>-25 22 1.16 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.4</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.4</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.4 0.1 1</ambient><diffuse>0.9 0.4 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
